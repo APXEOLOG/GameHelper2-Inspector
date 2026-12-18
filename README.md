@@ -58,3 +58,7 @@ Tools: `status`, `ui_find_text`, `ui_tree`, `ui_at`, `dump`, `entities`, `entity
 ## Releasing (maintainers)
 
 Push a tag like `v1.0.0`: the GitHub workflow builds against Gordin/GameHelper2 `main` and attaches `Inspector.zip` to a release. Running the workflow manually builds without releasing.
+
+## License
+
+[MIT](LICENSE)
