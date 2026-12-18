@@ -48,6 +48,7 @@ jobs:
           Copy-Item "$out/Inspector.dll", "$out/Inspector.pdb" $pkg
           Copy-Item "GameHelper2/Plugins/Inspector/Localization/*.json" "$pkg/Localization"
           Copy-Item "GameHelper2/Plugins/Inspector/mcp/inspector_mcp.py" "$pkg/mcp"
+          Copy-Item "GameHelper2/Plugins/Inspector/LICENSE" $pkg
           Compress-Archive -Path $pkg -DestinationPath Inspector.zip
 
       - name: Upload artifact
