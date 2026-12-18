@@ -16,9 +16,17 @@
     </ProjectReference>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="mcp\inspector_mcp.py" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- This repo is cloned into GameHelper2/Plugins/Inspector; stage the plugin into GameHelper's output. -->
   <Target Name="CopyFiles" AfterTargets="Build">
     <Copy SourceFiles="$(OutDir)$(TargetName)$(TargetExt);$(OutDir)$(TargetName).pdb"
           DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="mcp\inspector_mcp.py"
+          DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)\mcp"
           SkipUnchangedFiles="true" />
   </Target>
 
