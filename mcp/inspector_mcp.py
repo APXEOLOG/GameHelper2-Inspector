@@ -104,7 +104,11 @@ def handle(msg):
 def main():
     if len(sys.argv) >= 3 and sys.argv[1] == "--call":
         params = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
-        print(json.dumps(call_pipe(sys.argv[2], params), ensure_ascii=False, indent=1))
+        # Write UTF-8 bytes directly: game text can contain characters the Windows console code page
+        # (e.g. cp1252) cannot encode, which made print() fail with UnicodeEncodeError.
+        out = json.dumps(call_pipe(sys.argv[2], params), ensure_ascii=False, indent=1) + "\n"
+        sys.stdout.buffer.write(out.encode("utf-8"))
+        sys.stdout.buffer.flush()
         return
     for line in sys.stdin.buffer:
         line = line.strip()
