@@ -1,0 +1,6 @@
+{
+  "plugin.description": "Read-only inspector: answers queries about game state and the UI tree over a named pipe that only the current Windows user can open (used by the GameHelper MCP bridge).",
+  "settings.pipe_name": "Pipe name",
+  "settings.budget_ms": "Per-frame time budget (ms)",
+  "settings.status": "Status"
+}
