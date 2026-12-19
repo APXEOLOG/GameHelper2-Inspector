@@ -6,15 +6,22 @@ Made for plugin development: open a game window, ask "where is the text *Warding
 
 - **Read-only.** No input, no clicks, no memory writes. It only reads what GameHelper already reads.
 - **Local, current user only.** Queries go over a Windows named pipe that only your own Windows user can open. No network port.
-- **Compatible with:** GameHelper2 3.0.8 (PoE2 1.0.0c), Gordin's fork. It uses GameHelper internals, so a GameHelper update may need a new plugin build.
+- **Compatible with:** GameHelper2 3.0.9 or later (PoE2 1.0.0c), Gordin's fork. It uses GameHelper internals, so a GameHelper update may need a new plugin build.
 
 ## Install
 
-### Release zip
+Needs GameHelper2 **3.0.9 or later**.
 
-1. Download `Inspector.zip` from [Releases](../../releases).
-2. Extract it into your GameHelper's `Plugins` folder, so you get `Plugins\Inspector\Inspector.dll`.
-3. Restart GameHelper and enable **Inspector** in the plugin list.
+### From GameHelper (updates from there too)
+
+1. Open **Settings → Plugins → Add from GitHub** and enter `https://github.com/APXEOLOG/GameHelper2-Inspector`.
+2. Confirm the installation, then enable **Inspector** in the plugin list.
+
+### By hand
+
+1. Download `Inspector.zip` from the [latest release](../../releases/latest).
+2. Extract it into a new folder `Plugins\Inspector` inside GameHelper, so you get `Plugins\Inspector\Inspector.dll`. The files are at the top level of the zip.
+3. Restart GameHelper and enable **Inspector**.
 
 ### From source
 
@@ -22,7 +29,7 @@ Made for plugin development: open a game window, ask "where is the text *Warding
    ```powershell
    git clone https://github.com/APXEOLOG/GameHelper2-Inspector Plugins\Inspector
    ```
-2. Build it (it copies itself into GameHelper's output folder):
+2. Build it (GameHelper2 v3.0.9 or later; it copies itself into the output folder):
    ```powershell
    dotnet build Plugins\Inspector\Inspector.csproj -c Release
    ```
@@ -57,7 +64,7 @@ Tools: `status`, `ui_find_text`, `ui_tree`, `ui_at`, `dump`, `entities`, `entity
 
 ## Releasing (maintainers)
 
-Push a tag like `v1.0.0`: the GitHub workflow builds against Gordin/GameHelper2 `main` and attaches `Inspector.zip` to a release. Running the workflow manually builds without releasing.
+Raise `<Version>` in `Inspector.csproj`, commit, and push a matching tag (`v1.2.3`). The GitHub workflow builds against the GameHelper2 version pinned in `release.yml`, checks that the tag matches, and attaches `Inspector.zip` and `plugin.json` to the release (GameHelper's updater needs both). That GameHelper2 version also becomes the minimum version in `plugin.json`. Running the workflow manually builds without releasing.
 
 ## License
 
